@@ -4,7 +4,7 @@ import { Bricolage_Grotesque } from "next/font/google";
 import AgeGate from "../components/AgeGate";
 import { CartProvider, CartButton, CartDrawer } from "../components/Cart";
 import { site, wa } from "../lib/config";
-import { categories } from "../lib/products";
+import { getCategories } from "../lib/data";
 const font = Bricolage_Grotesque({ subsets: ["latin"] });
 export const metadata = {
   metadataBase: new URL(site.url),
@@ -12,7 +12,9 @@ export const metadata = {
   description: site.description,
   openGraph: { title: `${site.name} — ${site.tagline}`, description: site.description },
 };
-export default function Layout({ children }) {
+export const dynamic = "force-dynamic";
+export default async function Layout({ children }) {
+  const categories = await getCategories();
   return (
     <html lang="pt-BR">
       <body className={font.className}><CartProvider>

@@ -18,7 +18,7 @@ export default function Order({ p }) {
         <button type="button" onClick={() => setQ(q + 1)} className="h-9 w-9 rounded-full border border-line" aria-label="Aumentar">+</button>
       </div>
       {p.stock === "out" ? <button disabled className="btn w-full bg-panel text-zinc-500">Esgotado</button>
-        : <button type="button" onClick={() => { add(p.slug, v, q); setQ(1); }} className="btn btn-red w-full">Adicionar ao pedido</button>}
+        : <button type="button" onClick={() => { add(p, v, q); setQ(1); }} className="btn btn-red w-full">Adicionar ao pedido</button>}
     </div>
   );
 }

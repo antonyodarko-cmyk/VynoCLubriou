@@ -33,3 +33,9 @@ create policy "fotos publicas" on storage.objects for select using (bucket_id = 
 create policy "dono envia fotos" on storage.objects for insert to authenticated with check (bucket_id = 'produtos' and public.is_owner());
 create policy "dono altera fotos" on storage.objects for update to authenticated using (bucket_id = 'produtos' and public.is_owner());
 create policy "dono apaga fotos" on storage.objects for delete to authenticated using (bucket_id = 'produtos' and public.is_owner());
+
+-- Permissões de acesso à tabela (projetos novos do Supabase não liberam isso automaticamente).
+-- As regras de segurança (policies) acima continuam valendo e limitam quem pode o quê.
+grant select on table public.products to anon;
+grant select, insert, update, delete on table public.products to authenticated;
+grant execute on function public.is_owner() to anon, authenticated;

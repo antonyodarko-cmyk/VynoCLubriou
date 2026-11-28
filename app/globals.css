@@ -1,0 +1,8 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+body{@apply bg-ink text-zinc-100 antialiased}
+@layer components{
+.btn{@apply inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand}
+.btn-red{@apply bg-gradient-to-r from-brand-dark to-brand text-white shadow-lg shadow-brand/20 hover:brightness-110}
+.btn-line{@apply border border-line bg-transparent text-zinc-100 hover:border-brand}
+.wrap{@apply mx-auto w-full max-w-6xl px-4}
+}

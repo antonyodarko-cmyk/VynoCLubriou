@@ -9,9 +9,9 @@ export default function AgeGate() {
   if (!open) return null;
   const yes = () => { try { localStorage.setItem("age-ok", "1"); } catch {} setOpen(false); };
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md" role="dialog" aria-modal="true">
-      <div className="w-full max-w-md rounded-3xl border border-line bg-panel p-8 text-center">
-        <img src="/logo.png" alt={site.name} className="mx-auto h-24 w-24 rounded-full ring-1 ring-white/15" />
+    <div className="gate-bg fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md" role="dialog" aria-modal="true">
+      <div className="gate-card w-full max-w-md rounded-3xl border border-line bg-panel p-8 text-center">
+        <img src="/logo-vyno.png" alt={site.name} className="mx-auto h-9 w-auto" />
         {no ? <>
           <h2 className="mt-4 text-2xl font-extrabold">Acesso não permitido</h2>
           <p className="mt-2 text-sm text-zinc-400">O conteúdo desta loja é destinado apenas a maiores de 18 anos.</p>

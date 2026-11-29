@@ -24,7 +24,7 @@ export default async function Produtos({ searchParams }) {
         <button className="btn btn-main">Filtrar</button>
       </form>
       <p className="mt-4 text-sm text-zinc-500">{list.length} produtos encontrados</p>
-      {list.length ? <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">{list.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
+      {list.length ? <div className="stagger mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">{list.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
         : <p className="mt-10 text-zinc-500">Nenhum produto encontrado. Tente outra busca ou limpe os filtros.</p>}
     </div>
   );

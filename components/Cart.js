@@ -39,7 +39,7 @@ export function CartProvider({ children }) {
 
 export function CartButton() {
   const { count, setOpen } = useCart();
-  return <button onClick={() => setOpen(true)} className="btn btn-line whitespace-nowrap">Carrinho ({count})</button>;
+  return <button onClick={() => setOpen(true)} className="btn btn-line whitespace-nowrap">Carrinho&nbsp;<span key={count} className={count ? "bump" : ""}>({count})</span></button>;
 }
 
 const ENTREGA = ["Motoboy da loja", "Uber", "Retirada na loja"];
@@ -76,21 +76,21 @@ export function CartDrawer() {
   const lbl = "block text-xs font-semibold text-zinc-400";
   return (
     <>
-      {count > 0 && !open && <button onClick={() => setOpen(true)} className="btn btn-main fixed bottom-4 left-1/2 z-30 -translate-x-1/2 px-6 py-3.5">Ver pedido · {money(total)}</button>}
-      {open && <div className="fixed inset-0 z-40 bg-black/65" onClick={() => setOpen(false)} />}
-      <aside aria-label="Carrinho" className={`fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-md flex-col border-l border-line bg-ink transition-transform ${open ? "" : "invisible translate-x-full"}`}>
+      {count > 0 && !open && <button onClick={() => setOpen(true)} className="btn btn-main fab-in fixed bottom-4 left-1/2 z-30 -translate-x-1/2 px-6 py-3.5">Ver pedido · {money(total)}</button>}
+      <div className={`overlay fixed inset-0 z-40 bg-black/65 ${open ? "open" : ""}`} onClick={() => setOpen(false)} aria-hidden="true" />
+      <aside aria-label="Carrinho" className={`drawer fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-md flex-col border-l border-line bg-ink ${open ? "open" : "invisible translate-x-full"}`}>
         <div className="flex items-center justify-between border-b border-line p-4"><h2 className="text-xl font-extrabold">Seu pedido</h2><button className="btn btn-line" onClick={() => setOpen(false)}>Fechar</button></div>
         <div className="flex-1 space-y-4 overflow-auto p-4">
           {!items.length ? (sent
-            ? <div className="py-10 text-center"><p className="text-lg font-bold text-white">Pedido enviado!</p><p className="mt-2 text-sm text-zinc-400">O WhatsApp abriu com o seu pedido. Basta enviar a mensagem por lá para a loja confirmar.</p><button className="btn btn-main mt-6" onClick={() => setOpen(false)}>Voltar à loja</button></div>
+            ? <div className="py-10 text-center"><p className="check-in text-lg font-bold text-white">Pedido enviado! ✓</p><p className="mt-2 text-sm text-zinc-400">O WhatsApp abriu com o seu pedido. Basta enviar a mensagem por lá para a loja confirmar.</p><button className="btn btn-main mt-6" onClick={() => setOpen(false)}>Voltar à loja</button></div>
             : <p className="py-10 text-center text-zinc-500">Seu carrinho está vazio.<br />Adicione produtos para começar.</p>) : <>
             {items.map(({ k, p, v, n }) => (
-              <div key={k} className="flex justify-between gap-3 border-b border-line pb-3">
+              <div key={k} className="item-in flex justify-between gap-3 border-b border-line pb-3">
                 <div><b>{p.name}</b><p className="text-xs text-zinc-500">{v}</p>
                   <div className="mt-2 flex items-center gap-3">
-                    <button className="h-8 w-8 rounded-full border border-line" onClick={() => change(k, -1)} aria-label="Diminuir">−</button>
-                    <span>{n}</span>
-                    <button className="h-8 w-8 rounded-full border border-line" onClick={() => change(k, 1)} aria-label="Aumentar">+</button>
+                    <button className="round-btn h-8 w-8" onClick={() => change(k, -1)} aria-label="Diminuir">−</button>
+                    <span key={n} className="bump inline-block w-5 text-center">{n}</span>
+                    <button className="round-btn h-8 w-8" onClick={() => change(k, 1)} aria-label="Aumentar">+</button>
                   </div></div>
                 <b>{money(p.price * n)}</b>
               </div>))}

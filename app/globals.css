@@ -7,11 +7,92 @@
   --ink:5 5 5;              /* fundo preto */
   --panel:16 16 16;
   --line:40 40 40;
+  --ease:cubic-bezier(.22,1,.36,1); /* curva suave usada em todas as animações */
 }
+html{scroll-behavior:smooth}
 body{@apply bg-ink text-zinc-100 antialiased}
+::selection{background:rgb(var(--brand)/.9);color:#000}
+
+/* ===== Campos de formulário: brilho suave ao focar ===== */
+@layer base{
+  input,select,textarea{transition:border-color .2s var(--ease),box-shadow .2s var(--ease),background-color .2s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:rgb(var(--brand)/.75);box-shadow:0 0 0 3px rgb(var(--brand)/.12)}
+  input:hover,select:hover,textarea:hover{border-color:rgb(var(--brand)/.35)}
+}
+
 @layer components{
-.btn{@apply inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand}
+.btn{@apply relative inline-flex items-center justify-center overflow-hidden rounded-xl px-5 py-2.5 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand;
+  transition:transform .2s var(--ease),box-shadow .2s var(--ease),filter .2s,border-color .2s,background-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(0) scale(.97)}
 .btn-main{@apply bg-gradient-to-r from-brand-dark to-brand text-black shadow-lg shadow-brand/10 hover:brightness-95}
+.btn-main:hover{box-shadow:0 10px 30px -8px rgb(var(--brand)/.35)}
+/* brilho que atravessa o botão principal */
+.btn-main::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.btn-main:hover::after{transform:translateX(120%);transition:transform .7s var(--ease)}
 .btn-line{@apply border border-line bg-transparent text-zinc-100 hover:border-brand}
+.btn-line:hover{background:rgb(var(--brand)/.06)}
+.btn:disabled{transform:none}
 .wrap{@apply mx-auto w-full max-w-6xl px-4}
+
+/* link do menu com sublinhado animado */
+.navlink{position:relative;transition:color .2s}
+.navlink::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.navlink:hover::after{transform:scaleX(1)}
+
+/* botão redondo (+ / −) */
+.round-btn{@apply rounded-full border border-line;transition:transform .15s var(--ease),border-color .2s,background-color .2s}
+.round-btn:hover{border-color:rgb(var(--brand));background:rgb(var(--brand)/.08)}
+.round-btn:active{transform:scale(.85)}
+}
+
+/* ===== Cabeçalho: ganha sombra ao rolar a página ===== */
+#topbar{transition:background-color .3s,box-shadow .3s,border-color .3s}
+#topbar.scrolled{background:rgb(var(--ink)/.96);box-shadow:0 10px 30px -15px rgba(0,0,0,.9)}
+#topbar .logo-img{transition:transform .35s var(--ease),opacity .2s}
+#topbar .logo-img:hover{transform:scale(1.05);opacity:.9}
+
+/* ===== Keyframes ===== */
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translate(-50%,16px) scale(.9)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@keyframes zoom-in{from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes bump{0%{transform:scale(1)}35%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes slide-in{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes check{from{transform:scale(.4) rotate(-20deg);opacity:0}to{transform:none;opacity:1}}
+
+/* Entrada da página a cada navegação (app/template.js) */
+.page-in{animation:fade .45s var(--ease) backwards}
+/* Entrada do topo da home */
+.hero-in{animation:rise .8s var(--ease) backwards;animation-delay:var(--d,0ms)}
+.hero-float{animation:float 7s ease-in-out infinite,fade 1.2s var(--ease) backwards}
+
+/* Aparecer ao rolar (components/Effects.js) — só esconde se o JS estiver rodando */
+.fx [data-reveal]:not(.in){opacity:0}
+.fx [data-reveal].in{animation:rise .65s var(--ease) backwards;animation-delay:var(--d,0ms)}
+.fx [data-reveal].seen{animation:none}
+.stagger>[data-reveal]:nth-child(5n+2){--d:60ms}
+.stagger>[data-reveal]:nth-child(5n+3){--d:120ms}
+.stagger>[data-reveal]:nth-child(5n+4){--d:180ms}
+.stagger>[data-reveal]:nth-child(5n+5){--d:240ms}
+
+/* Carrinho */
+.bump{display:inline-block;animation:bump .4s var(--ease)}
+.item-in{animation:slide-in .35s var(--ease) backwards}
+.fab-in{animation:pop .45s var(--ease) backwards}
+.drawer{transition:transform .4s var(--ease),visibility 0s linear .4s}
+.drawer.open{transition:transform .4s var(--ease),visibility 0s}
+.overlay{opacity:0;pointer-events:none;transition:opacity .3s;backdrop-filter:blur(0)}
+.overlay.open{opacity:1;pointer-events:auto;backdrop-filter:blur(3px)}
+.check-in{animation:check .5s var(--ease) backwards}
+
+/* Aviso de maioridade */
+.gate-bg{animation:fade .4s ease backwards}
+.gate-card{animation:zoom-in .5s var(--ease) .1s backwards}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .fx [data-reveal]:not(.in){opacity:1}
 }

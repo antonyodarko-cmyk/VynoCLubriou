@@ -3,9 +3,9 @@ import { money, off, stockLabel } from "../lib/products";
 export default function ProductCard({ p }) {
   const d = off(p);
   return (
-    <Link href={`/produto/${p.slug}`} className={`group flex flex-col rounded-2xl border border-line bg-panel p-2 transition hover:border-brand ${p.stock === "out" ? "opacity-60" : ""}`}>
+    <Link href={`/produto/${p.slug}`} data-reveal className={`group flex flex-col rounded-2xl border border-line bg-panel p-2 transition duration-300 ease-out hover:-translate-y-1 hover:border-brand hover:shadow-[0_18px_40px_-18px_rgba(255,255,255,0.22)] active:translate-y-0 active:scale-[0.98] ${p.stock === "out" ? "opacity-60" : ""}`}>
       <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-white">
-        {p.image ? <img src={p.image} alt={p.name} className="h-full w-full object-contain" /> : <span className="text-6xl font-extrabold text-brand/30">{p.name[0]}</span>}
+        {p.image ? <img src={p.image} alt={p.name} loading="lazy" decoding="async" className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-110" /> : <span className="text-6xl font-extrabold text-brand/30">{p.name[0]}</span>}
         {d > 0 && <span className="absolute left-2 top-2 rounded-full bg-black px-2 py-0.5 text-xs font-bold text-white">-{d}%</span>}
         {stockLabel[p.stock] && <span className="absolute bottom-2 left-2 rounded-full bg-zinc-900 px-2 py-0.5 text-xs font-semibold text-white">{stockLabel[p.stock]}</span>}
       </div>

@@ -11,7 +11,7 @@ export default function AgeGate() {
   return (
     <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-md" role="dialog" aria-modal="true">
       <div className="w-full max-w-md rounded-3xl border border-line bg-panel p-8 text-center">
-        <p className="text-2xl font-extrabold text-brand">{site.name}</p>
+        <img src="/logo.png" alt={site.name} className="mx-auto h-24 w-24 rounded-full ring-1 ring-white/15" />
         {no ? <>
           <h2 className="mt-4 text-2xl font-extrabold">Acesso não permitido</h2>
           <p className="mt-2 text-sm text-zinc-400">O conteúdo desta loja é destinado apenas a maiores de 18 anos.</p>

@@ -1,10 +1,14 @@
 import ProductCard from "../../components/ProductCard";
-import { products, categories } from "../../lib/products";
+import { getProducts, getCategories } from "../../lib/data";
+import { slugify } from "../../lib/products";
+export const dynamic = "force-dynamic";
 export const metadata = { title: "Produtos" };
-export default function Produtos({ searchParams }) {
+export default async function Produtos({ searchParams }) {
+  const products = await getProducts();
+  const categories = await getCategories();
   const { q = "", categoria = "", ordem = "" } = searchParams;
   let list = products.filter((p) =>
-    (!categoria || p.category === categoria) &&
+    (!categoria || slugify(p.category) === categoria) &&
     (!q || `${p.name} ${p.brand}`.toLowerCase().includes(q.toLowerCase())));
   if (ordem === "menor") list = [...list].sort((a, b) => a.price - b.price);
   if (ordem === "maior") list = [...list].sort((a, b) => b.price - a.price);

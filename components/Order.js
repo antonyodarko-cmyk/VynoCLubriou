@@ -15,10 +15,11 @@ export default function Order({ p }) {
       <div className="flex items-center gap-3 text-sm font-medium">Quantidade
         <button type="button" onClick={() => setQ(Math.max(1, q - 1))} className="h-9 w-9 rounded-full border border-line" aria-label="Diminuir">−</button>
         <span className="w-6 text-center">{q}</span>
-        <button type="button" onClick={() => setQ(q + 1)} className="h-9 w-9 rounded-full border border-line" aria-label="Aumentar">+</button>
+        <button type="button" onClick={() => setQ(Math.min(p.qty, q + 1))} className="h-9 w-9 rounded-full border border-line" aria-label="Aumentar">+</button>
+        {p.qty <= 10 && <span className="text-xs text-zinc-500">restam {p.qty}</span>}
       </div>
       {p.stock === "out" ? <button disabled className="btn w-full bg-panel text-zinc-500">Esgotado</button>
-        : <button type="button" onClick={() => { add(p.slug, v, q); setQ(1); }} className="btn btn-red w-full">Adicionar ao pedido</button>}
+        : <button type="button" onClick={() => { add(p, v, q); setQ(1); }} className="btn btn-red w-full">Adicionar ao pedido</button>}
     </div>
   );
 }

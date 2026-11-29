@@ -1,9 +1,11 @@
 import Link from "next/link";
 import ProductCard from "../components/ProductCard";
 import { site, wa } from "../lib/config";
-import { products } from "../lib/products";
+import { getProducts } from "../lib/data";
+export const dynamic = "force-dynamic";
 const stats = [["Entrega", site.city], ["Produtos", "Originais"], ["Garantia", site.warranty], ["Pagamento", "Pix na hora"]];
-export default function Home() {
+export default async function Home() {
+  const products = await getProducts();
   const news = products.filter((p) => p.isNew);
   return (
     <>

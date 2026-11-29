@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Order from "../../../components/Order";
-import { products, money, off, stockLabel } from "../../../lib/products";
-export const generateStaticParams = () => products.map((p) => ({ slug: p.slug }));
-export function generateMetadata({ params }) {
-  const p = products.find((x) => x.slug === params.slug);
+import { money, off, stockLabel } from "../../../lib/products";
+import { getProduct } from "../../../lib/data";
+export const dynamic = "force-dynamic";
+export async function generateMetadata({ params }) {
+  const p = await getProduct(params.slug);
   return { title: p ? p.name : "Produto" };
 }
-export default function Produto({ params }) {
-  const p = products.find((x) => x.slug === params.slug);
+export default async function Produto({ params }) {
+  const p = await getProduct(params.slug);
   if (!p) notFound();
   const d = off(p);
   return (

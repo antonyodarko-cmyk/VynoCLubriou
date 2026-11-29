@@ -19,7 +19,7 @@ export default function AgeGate() {
         </> : <>
           <h2 className="mt-4 text-2xl font-extrabold">Você tem 18 anos ou mais?</h2>
           <p className="mt-2 text-sm text-zinc-400">{site.idadeTexto}</p>
-          <button onClick={yes} className="btn btn-red mt-6 w-full py-3">Sim, sou maior de 18</button>
+          <button onClick={yes} className="btn btn-main mt-6 w-full py-3">Sim, sou maior de 18</button>
           <button onClick={() => setNo(true)} className="btn btn-line mt-3 w-full py-3">Não</button>
         </>}
         {site.notice && <p className="mt-5 text-xs text-zinc-500">{site.notice}</p>}

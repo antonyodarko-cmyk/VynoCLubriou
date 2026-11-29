@@ -19,7 +19,7 @@ export default function Order({ p }) {
         {p.qty <= 10 && <span className="text-xs text-zinc-500">restam {p.qty}</span>}
       </div>
       {p.stock === "out" ? <button disabled className="btn w-full bg-panel text-zinc-500">Esgotado</button>
-        : <button type="button" onClick={() => { add(p, v, q); setQ(1); }} className="btn btn-red w-full">Adicionar ao pedido</button>}
+        : <button type="button" onClick={() => { add(p, v, q); setQ(1); }} className="btn btn-main w-full">Adicionar ao pedido</button>}
     </div>
   );
 }

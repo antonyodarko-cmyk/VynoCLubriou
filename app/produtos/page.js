@@ -21,7 +21,7 @@ export default async function Produtos({ searchParams }) {
         <input name="q" defaultValue={q} placeholder="Buscar produto ou marca" className={`${f} min-w-[200px] flex-1`} />
         <select name="categoria" defaultValue={categoria} className={f}><option value="">Todas as categorias</option>{categories.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select>
         <select name="ordem" defaultValue={ordem} className={f}><option value="">Ordenar</option><option value="novidades">Novidades</option><option value="menor">Menor preço</option><option value="maior">Maior preço</option></select>
-        <button className="btn btn-red">Filtrar</button>
+        <button className="btn btn-main">Filtrar</button>
       </form>
       <p className="mt-4 text-sm text-zinc-500">{list.length} produtos encontrados</p>
       {list.length ? <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">{list.map((p) => <ProductCard key={p.slug} p={p} />)}</div>

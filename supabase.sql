@@ -39,23 +39,6 @@ create policy "dono apaga fotos" on storage.objects for delete to authenticated 
 grant select on table public.products to anon;
 grant select, insert, update, delete on table public.products to authenticated;
 grant execute on function public.is_owner() to anon, authenticated;
-<<<<<<< HEAD
 
--- Baixa de estoque no pedido: confere e desconta tudo de uma vez; se faltar qualquer item, nada é baixado.
-create or replace function public.reserve_stock(items jsonb)
-returns void language plpgsql security definer set search_path = public as $$
-declare it jsonb; s text; n int;
-begin
-  if jsonb_typeof(items) <> 'array' or jsonb_array_length(items) not between 1 and 30 then
-    raise exception 'pedido_invalido';
-  end if;
-  for it in select * from jsonb_array_elements(items) loop
-    s := it->>'slug'; n := (it->>'n')::int;
-    if s is null or n is null or n < 1 or n > 50 then raise exception 'pedido_invalido'; end if;
-    update public.products set qty = qty - n where slug = s and active and qty >= n;
-    if not found then raise exception 'sem_estoque:%', s; end if;
-  end loop;
-end $$;
-grant execute on function public.reserve_stock(jsonb) to anon, authenticated;
-=======
->>>>>>> 49ce814d93ff242f01c2e3c040283de88ae77014
+-- Estoque é manual: remove a baixa automática, se ela tiver sido criada antes.
+drop function if exists public.reserve_stock(jsonb);

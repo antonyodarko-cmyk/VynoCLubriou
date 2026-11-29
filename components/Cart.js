@@ -1,9 +1,7 @@
 "use client";
 import { createContext, useContext, useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { site, wa } from "../lib/config";
 import { money } from "../lib/products";
-import { supabase } from "../lib/supabase";
 
 const Ctx = createContext(null);
 export const useCart = () => useContext(Ctx);
@@ -50,33 +48,17 @@ const HINT = { "Motoboy da loja": "A taxa do motoboy é combinada no WhatsApp.",
 
 export function CartDrawer() {
   const { items, count, total, change, clear, open, setOpen } = useCart();
-  const router = useRouter();
   const [f, setF] = useState({ nome: "", tipo: ENTREGA[0], end: "", pag: PAGTO[0], obs: "" });
   const [err, setErr] = useState("");
   const [sent, setSent] = useState(false);
-  const [sending, setSending] = useState(false);
   useEffect(() => { if (count > 0) setSent(false); }, [count]);
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const entrega = f.tipo !== "Retirada na loja";
 
-  const send = async () => {
+  const send = () => {
     if (!f.nome.trim()) return setErr("Informe seu nome.");
     if (entrega && !f.end.trim()) return setErr("Informe o endereço de entrega.");
-    setErr(""); setSending(true);
-    const w = window.open("about:blank", "_blank"); // abre já, para o celular não bloquear
-    const agg = {};
-    items.forEach(({ slug, n }) => { agg[slug] = (agg[slug] || 0) + n; });
-    // reserva o estoque no banco (confere e baixa de uma vez; se faltar, nada é baixado)
-    const { error } = await supabase.rpc("reserve_stock", { items: Object.entries(agg).map(([slug, n]) => ({ slug, n })) });
-    setSending(false);
-    if (error) {
-      if (w) w.close();
-      const m = /sem_estoque:([\w-]+)/.exec(error.message || "");
-      const it = m && items.find((i) => i.slug === m[1]);
-      setErr(it ? `"${it.p.name}" não tem estoque suficiente. Diminua a quantidade ou remova o item.` : "Não foi possível enviar o pedido. Tente de novo.");
-      router.refresh();
-      return;
-    }
+    setErr("");
     let t = `*Novo pedido — ${site.name}*\n\n*Cliente:* ${f.nome.trim()}\n\n*Itens:*\n`;
     items.forEach(({ p, v, n }) => { t += `• ${n}x ${p.name} (${v}) — ${money(p.price * n)}\n`; });
     t += `\n*Total dos produtos:* ${money(total)}\n*Recebimento:* ${f.tipo}\n`;
@@ -85,21 +67,22 @@ export function CartDrawer() {
     if (f.obs.trim()) t += `*Obs.:* ${f.obs.trim()}\n`;
     if (HINT[f.tipo]) t += `\n${HINT[f.tipo]}`;
     const url = wa(t);
-    clear(); setSent(true); setF({ ...f, obs: "" }); router.refresh();
-    if (w) w.location.href = url; else window.location.href = url;
+    // o estoque é atualizado manualmente pelo dono; aqui só esvazia o carrinho após enviar
+    clear(); setSent(true); setF({ ...f, obs: "" });
+    if (!window.open(url, "_blank")) window.location.href = url;
   };
 
   const inp = "mt-1 w-full rounded-xl border border-line bg-panel px-3 py-2.5 text-sm";
   const lbl = "block text-xs font-semibold text-zinc-400";
   return (
     <>
-      {count > 0 && !open && <button onClick={() => setOpen(true)} className="btn btn-red fixed bottom-4 left-1/2 z-30 -translate-x-1/2 px-6 py-3.5">Ver pedido · {money(total)}</button>}
+      {count > 0 && !open && <button onClick={() => setOpen(true)} className="btn btn-main fixed bottom-4 left-1/2 z-30 -translate-x-1/2 px-6 py-3.5">Ver pedido · {money(total)}</button>}
       {open && <div className="fixed inset-0 z-40 bg-black/65" onClick={() => setOpen(false)} />}
       <aside aria-label="Carrinho" className={`fixed bottom-0 right-0 top-0 z-50 flex w-full max-w-md flex-col border-l border-line bg-ink transition-transform ${open ? "" : "invisible translate-x-full"}`}>
         <div className="flex items-center justify-between border-b border-line p-4"><h2 className="text-xl font-extrabold">Seu pedido</h2><button className="btn btn-line" onClick={() => setOpen(false)}>Fechar</button></div>
         <div className="flex-1 space-y-4 overflow-auto p-4">
           {!items.length ? (sent
-            ? <div className="py-10 text-center"><p className="text-lg font-bold text-emerald-400">Pedido enviado!</p><p className="mt-2 text-sm text-zinc-400">O WhatsApp abriu com o seu pedido. Basta enviar a mensagem por lá para a loja confirmar.</p><button className="btn btn-red mt-6" onClick={() => setOpen(false)}>Voltar à loja</button></div>
+            ? <div className="py-10 text-center"><p className="text-lg font-bold text-emerald-400">Pedido enviado!</p><p className="mt-2 text-sm text-zinc-400">O WhatsApp abriu com o seu pedido. Basta enviar a mensagem por lá para a loja confirmar.</p><button className="btn btn-main mt-6" onClick={() => setOpen(false)}>Voltar à loja</button></div>
             : <p className="py-10 text-center text-zinc-500">Seu carrinho está vazio.<br />Adicione produtos para começar.</p>) : <>
             {items.map(({ k, p, v, n }) => (
               <div key={k} className="flex justify-between gap-3 border-b border-line pb-3">
@@ -125,7 +108,7 @@ export function CartDrawer() {
           <div className="border-t border-line p-4">
             <div className="mb-3 flex justify-between text-xl font-extrabold"><span>Total</span><span>{money(total)}</span></div>
             {err && <p className="mb-2 text-sm text-amber-400" role="alert">{err}</p>}
-            <button onClick={send} disabled={sending} className="btn w-full bg-emerald-600 py-3.5 text-base text-white hover:bg-emerald-500 disabled:opacity-60">{sending ? "Enviando..." : "Enviar pedido no WhatsApp"}</button>
+            <button onClick={send} className="btn w-full bg-emerald-600 py-3.5 text-base text-white hover:bg-emerald-500">Enviar pedido no WhatsApp</button>
           </div>)}
       </aside>
     </>

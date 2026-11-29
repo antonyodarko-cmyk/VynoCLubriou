@@ -9,13 +9,13 @@ export default async function Home() {
   const news = products.filter((p) => p.isNew);
   return (
     <>
-      <section className="bg-[radial-gradient(60%_90%_at_15%_0%,rgba(229,23,63,.22),transparent)]">
+      <section className="bg-[radial-gradient(60%_90%_at_15%_0%,rgb(var(--brand)/.22),transparent)]">
         <div className="wrap pb-10 pt-14 sm:pt-20">
           <span className="inline-flex rounded-full border border-line bg-panel px-3 py-1 text-xs text-zinc-300">Loja oficial · produtos originais</span>
           <h1 className="mt-4 max-w-xl text-4xl font-extrabold leading-tight sm:text-6xl">{site.tagline}</h1>
           <p className="mt-4 max-w-md text-zinc-400">{site.description}</p>
           <div className="mt-7 flex gap-3">
-            <Link href="/produtos" className="btn btn-red">Ver produtos</Link>
+            <Link href="/produtos" className="btn btn-main">Ver produtos</Link>
             <Link href="/produtos?ordem=novidades" className="btn btn-line">Novidades</Link>
           </div>
           <div className="mt-10 grid max-w-xl grid-cols-2 gap-4 border-t border-line pt-5 sm:grid-cols-4">
@@ -35,7 +35,7 @@ export default async function Home() {
         <div className="rounded-2xl border border-brand/40 bg-gradient-to-r from-brand-dark/40 to-panel p-8 text-center">
           <h2 className="text-xl font-extrabold">Entrega em {site.city}</h2>
           <p className="mt-2 text-sm text-zinc-400">A taxa de entrega é combinada no WhatsApp, junto com o pedido.</p>
-          <a href={wa()} target="_blank" rel="noopener" className="btn btn-red mt-5">Falar no WhatsApp</a>
+          <a href={wa()} target="_blank" rel="noopener" className="btn btn-main mt-5">Falar no WhatsApp</a>
         </div>
       </section>
     </>

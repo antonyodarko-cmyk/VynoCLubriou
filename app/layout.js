@@ -2,6 +2,7 @@ import "./globals.css";
 import Link from "next/link";
 import { Bricolage_Grotesque } from "next/font/google";
 import AgeGate from "../components/AgeGate";
+import Effects from "../components/Effects";
 import { CartProvider, CartButton, CartDrawer } from "../components/Cart";
 import { site, wa } from "../lib/config";
 import { getCategories } from "../lib/data";
@@ -19,10 +20,10 @@ export default async function Layout({ children }) {
     <html lang="pt-BR">
       <body className={font.className}><CartProvider>
         {site.ageGate && <AgeGate />}
-        <div className="bg-white py-1.5 text-center text-xs font-semibold text-black">{site.aviso}</div>
-        <header className="sticky top-0 z-20 border-b border-line bg-ink/90 backdrop-blur">
+        <div className="aviso bg-white py-1.5 text-center text-xs font-semibold text-black">{site.aviso}</div>
+        <header id="topbar" className="sticky top-0 z-20 border-b border-line bg-ink/90 backdrop-blur">
           <div className="wrap flex h-16 items-center gap-4">
-            <Link href="/" aria-label={site.name} className="shrink-0"><img src="/logo.png" alt={site.name} className="h-14 w-14 rounded-full ring-1 ring-white/15" /></Link>
+            <Link href="/" aria-label={site.name} className="shrink-0"><img src="/logo-vyno-nav.png" alt={site.name} width="846" height="125" className="logo-nav h-6 w-auto sm:h-7" /></Link>
             <form action="/produtos" className="mx-auto min-w-0 max-w-md flex-1">
               <input name="q" placeholder="Buscar produto ou marca..." className="w-full rounded-xl border border-line bg-panel px-3 py-2 text-sm placeholder:text-zinc-500" />
             </form>
@@ -47,7 +48,7 @@ export default async function Layout({ children }) {
             <p>© {new Date().getFullYear()} {site.name}. Todos os direitos reservados.</p>
           </div>
         </footer>
-      <CartDrawer /></CartProvider></body>
+      <CartDrawer /><Effects /></CartProvider></body>
     </html>
   );
 }

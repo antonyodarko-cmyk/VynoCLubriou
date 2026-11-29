@@ -3,7 +3,8 @@ import { money, off, stockLabel } from "../lib/products";
 export default function ProductCard({ p }) {
   const d = off(p);
   return (
-    <Link href={`/produto/${p.slug}`} className={`group flex flex-col rounded-2xl border border-line bg-panel p-2 transition hover:border-brand ${p.stock === "out" ? "opacity-60" : ""}`}>
+    <div data-reveal className="h-full">
+    <Link href={`/produto/${p.slug}`} className={`card group flex h-full flex-col rounded-2xl border border-line bg-panel p-2 transition hover:border-brand ${p.stock === "out" ? "opacity-60" : ""}`}>
       <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-white">
         {p.image ? <img src={p.image} alt={p.name} className="h-full w-full object-contain" /> : <span className="text-6xl font-extrabold text-brand/30">{p.name[0]}</span>}
         {d > 0 && <span className="absolute left-2 top-2 rounded-full bg-black px-2 py-0.5 text-xs font-bold text-white">-{d}%</span>}
@@ -20,5 +21,6 @@ export default function ProductCard({ p }) {
         </div>
       </div>
     </Link>
+    </div>
   );
 }

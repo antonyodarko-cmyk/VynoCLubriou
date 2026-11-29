@@ -15,3 +15,98 @@ body{@apply bg-ink text-zinc-100 antialiased}
 .btn-line{@apply border border-line bg-transparent text-zinc-100 hover:border-brand}
 .wrap{@apply mx-auto w-full max-w-6xl px-4}
 }
+
+/* =====================================================================
+   ANIMAÇÕES SUAVES — deixam o site "vivo" sem atrapalhar o uso.
+   Tudo respeita "reduzir movimento" do aparelho (bloco no final).
+   ===================================================================== */
+html{scroll-behavior:smooth}
+:root{--ease:cubic-bezier(.22,.61,.36,1)}
+
+/* Fundo com brilho sutil que respira */
+body{position:relative}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(40% 35% at 20% 15%,rgb(255 255 255/.045),transparent 70%),radial-gradient(35% 30% at 85% 75%,rgb(255 255 255/.035),transparent 70%);
+  animation:ambient 18s ease-in-out infinite alternate}
+@keyframes ambient{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.08)}}
+
+/* Entrada de cada página */
+.page-in{animation:pageIn .55s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Aparecer ao rolar (elementos com data-reveal; só ativa quando o JS carregou) */
+.fx [data-reveal]:not(.seen){opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:var(--d,0s)}
+.fx [data-reveal].in{opacity:1;transform:none}
+
+/* Cabeçalho: ganha sombra e fica mais sólido ao rolar */
+#topbar{transition:background-color .3s,box-shadow .3s,border-color .3s}
+#topbar.scrolled{background-color:rgb(var(--ink)/.96);box-shadow:0 8px 30px -12px rgb(0 0 0/.9);border-color:rgb(255 255 255/.12)}
+.logo-nav{transition:transform .35s var(--ease),opacity .3s,filter .35s}
+a:hover>.logo-nav{transform:scale(1.04);filter:drop-shadow(0 0 14px rgb(255 255 255/.35))}
+
+/* Links com sublinhado que desliza */
+header nav a,footer a{position:relative;transition:color .25s}
+header nav a::after,footer ul a::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+header nav a:hover::after,footer ul a:hover::after{transform:scaleX(1)}
+
+/* Botões */
+.btn{transition:transform .25s var(--ease),box-shadow .3s,background-color .25s,border-color .25s,filter .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn-main{position:relative;overflow:hidden}
+.btn-main::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgb(255 255 255/.7) 50%,transparent 70%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn-main:hover{box-shadow:0 10px 30px -8px rgb(255 255 255/.35)}
+.btn-main:hover::after{transform:translateX(120%)}
+
+/* Campos de texto */
+input,select,textarea{transition:border-color .25s,box-shadow .25s,background-color .25s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:rgb(255 255 255/.55);box-shadow:0 0 0 4px rgb(255 255 255/.07)}
+
+/* Cards de produto */
+.card{transition:transform .4s var(--ease),border-color .3s,box-shadow .4s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px -18px rgb(255 255 255/.18)}
+.card img{transition:transform .6s var(--ease)}
+.card:hover img{transform:scale(1.06)}
+.card:active{transform:translateY(-2px) scale(.99)}
+
+/* Hero: entrada em sequência + logo flutuando */
+.hero-in>*{animation:pageIn .8s var(--ease) both}
+.hero-in>*:nth-child(1){animation-delay:.05s}.hero-in>*:nth-child(2){animation-delay:.15s}
+.hero-in>*:nth-child(3){animation-delay:.25s}.hero-in>*:nth-child(4){animation-delay:.35s}.hero-in>*:nth-child(5){animation-delay:.45s}
+.hero-logo{animation:heroLogo 1.1s var(--ease) .2s both,float 7s ease-in-out 1.3s infinite}
+@keyframes heroLogo{from{opacity:0;transform:scale(.94) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.glow{animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{from{filter:drop-shadow(0 0 30px rgb(255 255 255/.06))}to{filter:drop-shadow(0 0 60px rgb(255 255 255/.20))}}
+
+/* Faixa de aviso do topo */
+.aviso{background-size:200% 100%;background-image:linear-gradient(100deg,#fff 40%,#e4e4e7 50%,#fff 60%);animation:shine 6s linear infinite}
+@keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
+
+/* Carrinho: gaveta desliza, fundo escurece suave, itens entram */
+.drawer{transition:transform .45s var(--ease),visibility .45s}
+.overlay{animation:fade .3s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.cart-item{animation:itemIn .4s var(--ease) both}
+@keyframes itemIn{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.pop{animation:pop .45s var(--ease) both}
+@keyframes pop{0%{opacity:0;transform:scale(.9)}60%{transform:scale(1.03)}100%{opacity:1;transform:scale(1)}}
+.fab{animation:fabIn .5s var(--ease) backwards,fabPulse 3.2s ease-in-out 1s infinite}
+.fab:hover{transform:translate(-50%,-2px)}
+.fab:active{transform:translate(-50%,0) scale(.97)}
+@keyframes fabIn{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes fabPulse{0%,100%{box-shadow:0 10px 25px -10px rgb(255 255 255/.25)}50%{box-shadow:0 10px 38px -6px rgb(255 255 255/.5)}}
+.bump{animation:bump .4s var(--ease)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.12)}100%{transform:scale(1)}}
+
+/* Pop-up de idade */
+.gate-bg{animation:fade .4s ease both}
+.gate-box{animation:pop .6s var(--ease) .1s both}
+
+/* Respeita quem prefere menos movimento */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .fx [data-reveal]:not(.seen){opacity:1;transform:none}
+}
+.btn:disabled{transform:none!important;cursor:not-allowed}

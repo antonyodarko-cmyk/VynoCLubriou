@@ -3,10 +3,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { site, wa } from "../lib/config";
 import { money } from "../lib/products";
-<<<<<<< HEAD
 import { supabase } from "../lib/supabase";
-=======
->>>>>>> 49ce814d93ff242f01c2e3c040283de88ae77014
 
 const Ctx = createContext(null);
 export const useCart = () => useContext(Ctx);
@@ -18,7 +15,6 @@ export function CartProvider({ children }) {
   const [cart, setCart] = useState({}); // { "slug|opção": { n, v, name, price, slug, max } }
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
-<<<<<<< HEAD
   useEffect(() => { try { setCart(JSON.parse(localStorage.getItem(KEY) || "{}")); } catch {} setReady(true); }, []);
   useEffect(() => { if (ready) try { localStorage.setItem(KEY, JSON.stringify(cart)); } catch {} }, [cart, ready]);
   useEffect(() => { const f = (e) => e.key === "Escape" && setOpen(false); addEventListener("keydown", f); return () => removeEventListener("keydown", f); }, []);
@@ -38,14 +34,6 @@ export function CartProvider({ children }) {
   });
   const clear = () => { try { localStorage.setItem(KEY, "{}"); } catch {} setCart({}); };
   const items = Object.entries(cart).filter(([, e]) => e && e.slug).map(([k, e]) => ({ k, n: e.n, v: e.v, slug: e.slug, max: e.max, p: { name: e.name, price: e.price } }));
-=======
-  useEffect(() => { try { setCart(JSON.parse(localStorage.getItem("cart2") || "{}")); } catch {} setReady(true); }, []);
-  useEffect(() => { if (ready) try { localStorage.setItem("cart2", JSON.stringify(cart)); } catch {} }, [cart, ready]);
-  useEffect(() => { const f = (e) => e.key === "Escape" && setOpen(false); addEventListener("keydown", f); return () => removeEventListener("keydown", f); }, []);
-  const add = (p, v, n = 1) => { const k = `${p.slug}|${v}`; setCart((c) => ({ ...c, [k]: { n: (c[k]?.n || 0) + n, v, name: p.name, price: p.price } })); setOpen(true); };
-  const change = (k, d) => setCart((c) => { const e = c[k]; if (!e) return c; const n = e.n + d; const { [k]: _, ...rest } = c; return n > 0 ? { ...rest, [k]: { ...e, n } } : rest; });
-  const items = Object.entries(cart).filter(([, e]) => e && typeof e === "object").map(([k, e]) => ({ k, n: e.n, v: e.v, p: { name: e.name, price: e.price } }));
->>>>>>> 49ce814d93ff242f01c2e3c040283de88ae77014
   const count = items.reduce((s, i) => s + i.n, 0);
   const total = items.reduce((s, i) => s + i.p.price * i.n, 0);
   return <Ctx.Provider value={{ items, count, total, add, change, clear, open, setOpen }}>{children}</Ctx.Provider>;

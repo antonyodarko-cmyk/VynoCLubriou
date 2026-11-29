@@ -39,6 +39,7 @@ create policy "dono apaga fotos" on storage.objects for delete to authenticated 
 grant select on table public.products to anon;
 grant select, insert, update, delete on table public.products to authenticated;
 grant execute on function public.is_owner() to anon, authenticated;
+<<<<<<< HEAD
 
 -- Baixa de estoque no pedido: confere e desconta tudo de uma vez; se faltar qualquer item, nada é baixado.
 create or replace function public.reserve_stock(items jsonb)
@@ -56,3 +57,5 @@ begin
   end loop;
 end $$;
 grant execute on function public.reserve_stock(jsonb) to anon, authenticated;
+=======
+>>>>>>> 49ce814d93ff242f01c2e3c040283de88ae77014

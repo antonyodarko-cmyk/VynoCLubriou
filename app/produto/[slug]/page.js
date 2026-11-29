@@ -14,10 +14,10 @@ export default async function Produto({ params }) {
   const d = off(p);
   return (
     <div className="wrap pt-8">
-      <Link href="/produtos" className="navlink inline-block text-sm font-medium text-brand">← Voltar aos produtos</Link>
+      <Link href="/produtos" className="text-sm font-medium text-brand">Voltar aos produtos</Link>
       <div className="mt-5 grid gap-8 md:grid-cols-2">
-        <div className="group flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-white">
-          {p.image ? <img src={p.image} alt={p.name} decoding="async" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" /> : <span className="text-9xl font-extrabold text-brand/30">{p.name[0]}</span>}
+        <div className="flex aspect-square items-center justify-center overflow-hidden rounded-2xl bg-white">
+          {p.image ? <img src={p.image} alt={p.name} className="h-full w-full object-cover" /> : <span className="text-9xl font-extrabold text-brand/30">{p.name[0]}</span>}
         </div>
         <div>
           <span className="text-sm text-zinc-500">{p.brand}</span>

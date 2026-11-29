@@ -19,10 +19,10 @@ export default async function Layout({ children }) {
     <html lang="pt-BR">
       <body className={font.className}><CartProvider>
         {site.ageGate && <AgeGate />}
-        <div className="bg-gradient-to-r from-brand-dark via-brand to-brand-dark py-1.5 text-center text-xs font-medium text-white">{site.aviso}</div>
+        <div className="bg-white py-1.5 text-center text-xs font-semibold text-black">{site.aviso}</div>
         <header className="sticky top-0 z-20 border-b border-line bg-ink/90 backdrop-blur">
           <div className="wrap flex h-16 items-center gap-4">
-            <Link href="/" aria-label={site.name} className="shrink-0"><img src="/logo.png" alt={site.name} className="h-11 w-11 rounded-full ring-1 ring-white/15" /></Link>
+            <Link href="/" aria-label={site.name} className="shrink-0"><img src="/logo.png" alt={site.name} className="h-14 w-14 rounded-full ring-1 ring-white/15" /></Link>
             <form action="/produtos" className="mx-auto min-w-0 max-w-md flex-1">
               <input name="q" placeholder="Buscar produto ou marca..." className="w-full rounded-xl border border-line bg-panel px-3 py-2 text-sm placeholder:text-zinc-500" />
             </form>
@@ -40,10 +40,10 @@ export default async function Layout({ children }) {
             <div><img src="/logo.png" alt={site.name} className="h-16 w-16 rounded-full ring-1 ring-white/15" /><p className="mt-2 text-sm">{site.endereco}</p><p className="text-sm">{site.horario}</p></div>
             <div><p className="font-semibold text-white">Categorias</p><ul className="mt-2 space-y-1 text-sm">{categories.map((c) => <li key={c.slug}><Link href={`/produtos?categoria=${c.slug}`} className="hover:text-white">{c.name}</Link></li>)}</ul></div>
             <div><p className="font-semibold text-white">Atendimento</p><a href={wa()} target="_blank" rel="noopener" className="mt-2 block text-sm hover:text-white">WhatsApp</a></div>
-            <div><p className="font-semibold text-white">Pagamento</p><p className="mt-2 text-sm">{site.payment} O pedido é confirmado pelo WhatsApp.</p><p className="mt-2 text-sm text-cyan-400">Entrega em {site.city} · Garantia de {site.warranty}</p></div>
+            <div><p className="font-semibold text-white">Pagamento</p><p className="mt-2 text-sm">{site.payment} O pedido é confirmado pelo WhatsApp.</p><p className="mt-2 text-sm text-zinc-300">Entrega em {site.city} · Garantia de {site.warranty}</p></div>
           </div>
           <div className="border-t border-line py-4 text-center text-xs">
-            {site.notice && <p className="mb-1 text-amber-400">{site.notice}</p>}
+            {site.notice && <p className="mb-1 text-zinc-200">{site.notice}</p>}
             <p>© {new Date().getFullYear()} {site.name}. Todos os direitos reservados.</p>
           </div>
         </footer>

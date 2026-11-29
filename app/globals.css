@@ -1,17 +1,17 @@
 @tailwind base;@tailwind components;@tailwind utilities;
-/* CORES DO SITE — para trocar o tema, mude só os 3 valores de marca (formato "R G B") */
+/* CORES DO SITE — preto e branco. Para trocar o tema, mude os valores (formato "R G B") */
 :root{
-  --brand:37 99 235;        /* azul elétrico */
-  --brand-dark:29 78 216;
-  --brand-soft:15 24 48;
-  --ink:7 8 12;             /* fundo (preto neutro, como a logo) */
-  --panel:15 17 24;
-  --line:31 35 48;
+  --brand:255 255 255;      /* branco */
+  --brand-dark:212 212 216;
+  --brand-soft:24 24 27;
+  --ink:5 5 5;              /* fundo preto */
+  --panel:16 16 16;
+  --line:40 40 40;
 }
 body{@apply bg-ink text-zinc-100 antialiased}
 @layer components{
 .btn{@apply inline-flex items-center justify-center rounded-xl px-5 py-2.5 text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand}
-.btn-main{@apply bg-gradient-to-r from-brand-dark to-brand text-white shadow-lg shadow-brand/20 hover:brightness-110}
+.btn-main{@apply bg-gradient-to-r from-brand-dark to-brand text-black shadow-lg shadow-brand/10 hover:brightness-95}
 .btn-line{@apply border border-line bg-transparent text-zinc-100 hover:border-brand}
 .wrap{@apply mx-auto w-full max-w-6xl px-4}
 }

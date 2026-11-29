@@ -82,7 +82,7 @@ export function CartDrawer() {
         <div className="flex items-center justify-between border-b border-line p-4"><h2 className="text-xl font-extrabold">Seu pedido</h2><button className="btn btn-line" onClick={() => setOpen(false)}>Fechar</button></div>
         <div className="flex-1 space-y-4 overflow-auto p-4">
           {!items.length ? (sent
-            ? <div className="py-10 text-center"><p className="text-lg font-bold text-emerald-400">Pedido enviado!</p><p className="mt-2 text-sm text-zinc-400">O WhatsApp abriu com o seu pedido. Basta enviar a mensagem por lá para a loja confirmar.</p><button className="btn btn-main mt-6" onClick={() => setOpen(false)}>Voltar à loja</button></div>
+            ? <div className="py-10 text-center"><p className="text-lg font-bold text-white">Pedido enviado!</p><p className="mt-2 text-sm text-zinc-400">O WhatsApp abriu com o seu pedido. Basta enviar a mensagem por lá para a loja confirmar.</p><button className="btn btn-main mt-6" onClick={() => setOpen(false)}>Voltar à loja</button></div>
             : <p className="py-10 text-center text-zinc-500">Seu carrinho está vazio.<br />Adicione produtos para começar.</p>) : <>
             {items.map(({ k, p, v, n }) => (
               <div key={k} className="flex justify-between gap-3 border-b border-line pb-3">
@@ -107,7 +107,7 @@ export function CartDrawer() {
         {items.length > 0 && (
           <div className="border-t border-line p-4">
             <div className="mb-3 flex justify-between text-xl font-extrabold"><span>Total</span><span>{money(total)}</span></div>
-            {err && <p className="mb-2 text-sm text-amber-400" role="alert">{err}</p>}
+            {err && <p className="mb-2 text-sm text-zinc-200" role="alert">{err}</p>}
             <button onClick={send} className="btn w-full bg-emerald-600 py-3.5 text-base text-white hover:bg-emerald-500">Enviar pedido no WhatsApp</button>
           </div>)}
       </aside>

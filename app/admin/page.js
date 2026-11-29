@@ -93,7 +93,7 @@ export default function Admin() {
       <h1 className="text-2xl font-extrabold text-brand">Painel da loja</h1>
       <label className={lbl}>E-mail<input type="email" required autoComplete="username" className={inp} value={login.email} onChange={(e) => setLogin({ ...login, email: e.target.value })} /></label>
       <label className={lbl}>Senha<input type="password" required autoComplete="current-password" className={inp} value={login.senha} onChange={(e) => setLogin({ ...login, senha: e.target.value })} /></label>
-      {msg && <p className="text-sm text-amber-400">{msg}</p>}
+      {msg && <p className="text-sm text-zinc-200">{msg}</p>}
       <button className="btn btn-main w-full">Entrar</button>
     </form>
   );
@@ -113,7 +113,7 @@ export default function Admin() {
       <label className={lbl}>Descrição<textarea rows={3} className={inp} value={edit.description} onChange={(e) => setEdit({ ...edit, description: e.target.value })} /></label>
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={edit.is_new} onChange={(e) => setEdit({ ...edit, is_new: e.target.checked })} />Aparece em Reposição e Novidades</label>
       <label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={edit.active} onChange={(e) => setEdit({ ...edit, active: e.target.checked })} />Visível no site</label>
-      {msg && <p className="text-sm text-amber-400">{msg}</p>}
+      {msg && <p className="text-sm text-zinc-200">{msg}</p>}
       <button onClick={save} disabled={busy} className="btn btn-main w-full py-3">Salvar</button>
       <button onClick={() => { setEdit(null); setMsg(""); }} className="btn btn-line w-full py-3">Cancelar</button>
       {edit.id && <button onClick={remove} className="w-full py-2 text-sm text-red-400">Excluir produto</button>}
@@ -127,7 +127,7 @@ export default function Admin() {
         <input className={inp + " mt-0"} placeholder="Buscar produto" value={q} onChange={(e) => setQ(e.target.value)} />
         <button className="btn btn-main whitespace-nowrap" onClick={() => setEdit({ ...empty })}>+ Novo</button>
       </header>
-      {msg && <p className="p-3 text-sm text-amber-400">{msg}</p>}
+      {msg && <p className="p-3 text-sm text-zinc-200">{msg}</p>}
       <ul className="divide-y divide-line">
         {shown.map((p) => (
           <li key={p.id} className={`flex gap-3 p-3 ${p.active ? "" : "opacity-50"}`}>

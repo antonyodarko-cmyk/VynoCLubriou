@@ -3,15 +3,16 @@ import ProductCard from "../components/ProductCard";
 import { site, wa } from "../lib/config";
 import { getProducts } from "../lib/data";
 export const dynamic = "force-dynamic";
-const stats = [["Entrega", site.city], ["Produtos", "Originais"], ["Garantia", site.warranty], ["Pagamento", "Pix na hora"]];
+const stats = [["Entrega", site.city], ["Produtos", "De marca"], ["Garantia", site.warranty], ["Pagamento", "Pix na hora"]];
 export default async function Home() {
   const products = await getProducts();
   const news = products.filter((p) => p.isNew);
   return (
     <>
-      <section className="bg-[radial-gradient(60%_90%_at_15%_0%,rgb(var(--brand)/.22),transparent)]">
-        <div className="wrap pb-10 pt-14 sm:pt-20">
-          <span className="inline-flex rounded-full border border-line bg-panel px-3 py-1 text-xs text-zinc-300">Loja oficial · produtos originais</span>
+      <section className="bg-[radial-gradient(60%_90%_at_15%_0%,rgb(var(--brand)/.07),transparent)]">
+        <div className="wrap pb-10 pt-14 sm:pt-20 md:grid md:grid-cols-[1.2fr_1fr] md:items-center md:gap-8">
+          <div>
+          <span className="inline-flex rounded-full border border-line bg-panel px-3 py-1 text-xs text-zinc-300">Produtos de marca</span>
           <h1 className="mt-4 max-w-xl text-4xl font-extrabold leading-tight sm:text-6xl">{site.tagline}</h1>
           <p className="mt-4 max-w-md text-zinc-400">{site.description}</p>
           <div className="mt-7 flex gap-3">
@@ -21,6 +22,8 @@ export default async function Home() {
           <div className="mt-10 grid max-w-xl grid-cols-2 gap-4 border-t border-line pt-5 sm:grid-cols-4">
             {stats.map(([k, v]) => <div key={k}><p className="text-xs text-zinc-500">{k}</p><p className="text-sm font-bold">{v}</p></div>)}
           </div>
+          </div>
+          <img src="/logo-hero.png" alt={site.name} className="hidden w-full max-w-md justify-self-center md:block" style={{ filter: "drop-shadow(0 0 48px rgb(var(--brand) / 0.10))" }} />
         </div>
       </section>
       <section className="wrap mt-10">
@@ -32,7 +35,7 @@ export default async function Home() {
         <div className="grid grid-cols-2 gap-3 md:grid-cols-5">{products.map((p) => <ProductCard key={p.slug} p={p} />)}</div>
       </section>
       <section className="wrap mt-12">
-        <div className="rounded-2xl border border-brand/40 bg-gradient-to-r from-brand-dark/40 to-panel p-8 text-center">
+        <div className="rounded-2xl border border-white/20 bg-gradient-to-r from-white/10 to-panel p-8 text-center">
           <h2 className="text-xl font-extrabold">Entrega em {site.city}</h2>
           <p className="mt-2 text-sm text-zinc-400">A taxa de entrega é combinada no WhatsApp, junto com o pedido.</p>
           <a href={wa()} target="_blank" rel="noopener" className="btn btn-main mt-5">Falar no WhatsApp</a>

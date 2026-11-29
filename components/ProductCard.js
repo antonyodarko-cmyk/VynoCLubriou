@@ -6,8 +6,8 @@ export default function ProductCard({ p }) {
     <Link href={`/produto/${p.slug}`} className={`group flex flex-col rounded-2xl border border-line bg-panel p-2 transition hover:border-brand ${p.stock === "out" ? "opacity-60" : ""}`}>
       <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-white">
         {p.image ? <img src={p.image} alt={p.name} className="h-full w-full object-contain" /> : <span className="text-6xl font-extrabold text-brand/30">{p.name[0]}</span>}
-        {d > 0 && <span className="absolute left-2 top-2 rounded-full border border-cyan-500/50 bg-cyan-50 px-2 py-0.5 text-xs font-bold text-cyan-700">-{d}%</span>}
-        {stockLabel[p.stock] && <span className="absolute bottom-2 left-2 rounded-full bg-amber-400 px-2 py-0.5 text-xs font-semibold text-black">{stockLabel[p.stock]}</span>}
+        {d > 0 && <span className="absolute left-2 top-2 rounded-full bg-black px-2 py-0.5 text-xs font-bold text-white">-{d}%</span>}
+        {stockLabel[p.stock] && <span className="absolute bottom-2 left-2 rounded-full bg-zinc-900 px-2 py-0.5 text-xs font-semibold text-white">{stockLabel[p.stock]}</span>}
       </div>
       <div className="flex flex-1 flex-col gap-1 p-2">
         <span className="text-xs text-zinc-500">{p.brand}</span>

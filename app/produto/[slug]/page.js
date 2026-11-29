@@ -26,9 +26,9 @@ export default async function Produto({ params }) {
           <div className="mt-4 flex items-center gap-3">
             {p.oldPrice > p.price && <span className="text-zinc-400 line-through">{money(p.oldPrice)}</span>}
             <span className="text-3xl font-extrabold text-brand">{money(p.price)}</span>
-            {d > 0 && <span className="rounded-full bg-brand px-2.5 py-1 text-xs font-bold text-white">-{d}%</span>}
+            {d > 0 && <span className="rounded-full bg-white px-2.5 py-1 text-xs font-bold text-black">-{d}%</span>}
           </div>
-          {stockLabel[p.stock] && <p className="mt-2 text-sm font-medium text-amber-400">{stockLabel[p.stock]}</p>}
+          {stockLabel[p.stock] && <p className="mt-2 text-sm font-medium text-zinc-200">{stockLabel[p.stock]}</p>}
           <p className="mt-5 text-zinc-300">{p.desc}</p>
           <Order p={p} />
         </div>

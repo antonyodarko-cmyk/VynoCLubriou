@@ -19,6 +19,10 @@ create table if not exists public.products (
   is_new boolean not null default false,
   active boolean not null default true,
   image text default '',
+  images jsonb not null default '[]'::jsonb,   -- várias fotos (a primeira é a capa)
+  tags jsonb not null default '[]'::jsonb,     -- tags pequenas (ex.: "-30% OFF")
+  specs jsonb not null default '{}'::jsonb,    -- puffs, nicotina, bateria, recarregavel
+  flavors jsonb not null default '[]'::jsonb,  -- sabores com estoque: [{"name":"Uva Ice","qty":5}]
   created_at timestamptz not null default now()
 );
 alter table public.products enable row level security;
@@ -42,3 +46,28 @@ grant execute on function public.is_owner() to anon, authenticated;
 
 -- Estoque é manual: remove a baixa automática, se ela tiver sido criada antes.
 drop function if exists public.reserve_stock(jsonb);
+
+-- ===== Desconto de atacado (configurações editáveis no /admin) =====
+
+create table if not exists public.settings (
+  key text primary key,
+  value jsonb not null default '{}'::jsonb,
+  updated_at timestamptz not null default now()
+);
+alter table public.settings enable row level security;
+
+-- Qualquer visitante pode LER (o site precisa saber o desconto); só o dono pode ALTERAR.
+drop policy if exists "publico le config" on public.settings;
+create policy "publico le config" on public.settings for select to anon, authenticated using (true);
+drop policy if exists "dono insere config" on public.settings;
+create policy "dono insere config" on public.settings for insert to authenticated with check (public.is_owner());
+drop policy if exists "dono atualiza config" on public.settings;
+create policy "dono atualiza config" on public.settings for update to authenticated using (public.is_owner()) with check (public.is_owner());
+
+grant select on table public.settings to anon;
+grant select, insert, update, delete on table public.settings to authenticated;
+
+-- Desconto de atacado: começa DESATIVADO (você liga e escolhe a porcentagem no /admin).
+insert into public.settings (key, value)
+values ('atacado', '{"active": false, "percent": 10, "minQty": 10}'::jsonb)
+on conflict (key) do nothing;

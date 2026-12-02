@@ -31,7 +31,9 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 @keyframes ambient{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(3%,2%,0) scale(1.08)}}
 
 /* Entrada de cada página */
-.page-in{animation:pageIn .55s var(--ease) both}
+/* "backwards" (e não "both"): ao terminar, a animação solta o elemento. Com "both" o navegador mantém um transform
+   preso na página e isso quebra qualquer elemento position:fixed dentro dela (foi o que escondeu o /admin). */
+.page-in{animation:pageIn .55s var(--ease) backwards}
 @keyframes pageIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 
 /* Aparecer ao rolar (elementos com data-reveal; só ativa quando o JS carregou) */
@@ -110,3 +112,16 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:rgb(255 255 25
   .fx [data-reveal]:not(.seen){opacity:1;transform:none}
 }
 .btn:disabled{transform:none!important;cursor:not-allowed}
+
+/* Produto: tags pequenas, botões de sabor e miniaturas */
+.tag{display:inline-flex;align-items:center;border-radius:9999px;border:1px solid rgb(255 255 255/.16);background:rgb(255 255 255/.06);padding:.15rem .6rem;font-size:.6875rem;font-weight:600;color:#e4e4e7;line-height:1.3}
+.flavor{border:1px solid rgb(var(--line));border-radius:.6rem;padding:.4rem .75rem;font-size:.75rem;font-weight:500;color:#e4e4e7;background:transparent;transition:background-color .25s,color .25s,border-color .25s,transform .25s var(--ease)}
+.flavor:hover:not(:disabled){border-color:rgb(255 255 255/.65);transform:translateY(-1px)}
+.flavor:active:not(:disabled){transform:scale(.96)}
+.flavor.on{background:#fff;color:#000;border-color:#fff;font-weight:700}
+.flavor.none{text-decoration:line-through;opacity:.38;cursor:not-allowed}
+.gal-img{animation:fade .35s ease both}
+
+/* "Você economizou": verde, pequeno e chamativo (pop ao mudar + brilho suave) */
+.saved{animation:pop .45s var(--ease) both,savedGlow 2.6s ease-in-out .5s infinite}
+@keyframes savedGlow{0%,100%{text-shadow:0 0 6px rgb(52 211 153/.18)}50%{text-shadow:0 0 16px rgb(52 211 153/.6)}}

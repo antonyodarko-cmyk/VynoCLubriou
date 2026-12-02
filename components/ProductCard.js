@@ -17,7 +17,7 @@ export default function ProductCard({ p }) {
         <div className="mt-auto pt-2">
           {p.oldPrice > p.price && <span className="mr-2 text-xs text-zinc-500 line-through">{money(p.oldPrice)}</span>}
           <span className="text-base font-extrabold text-white">{money(p.price)}</span>
-          <p className="text-xs text-zinc-500">{p.variants.length} opções</p>
+          {(n => n > 0 && !(p.flavors.length === 1 && p.flavors[0].name === "Único") && <p className="text-xs text-zinc-500">{n} {n === 1 ? "sabor" : "sabores"}</p>)(p.flavors.filter((f) => f.qty > 0).length)}
         </div>
       </div>
     </Link>
